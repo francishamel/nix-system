@@ -33,6 +33,7 @@
           {
             name = "daily-notes";
             enable = true;
+            settings.folder = "journal";
           }
         ];
       };

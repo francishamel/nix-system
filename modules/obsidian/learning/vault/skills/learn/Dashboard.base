@@ -1,0 +1,32 @@
+views:
+  - type: table
+    name: Sessions
+    filters:
+      and:
+        - 'file.inFolder("Sessions")'
+    order:
+      - file.name
+      - goal
+      - frontier
+    sort:
+      - property: file.name
+        direction: DESC
+  - type: table
+    name: Concepts
+    filters:
+      and:
+        - 'file.inFolder("Concepts")'
+    order:
+      - file.name
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+  - type: table
+    name: Goals
+    filters:
+      and:
+        - 'file.inFolder("Goals")'
+    order:
+      - file.name
+      - file.ctime
