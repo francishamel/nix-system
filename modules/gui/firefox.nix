@@ -36,6 +36,21 @@
             default_area = "navbar";
           };
         };
+        # Block distracting sites. `*.` covers subdomains but not the bare domain,
+        # so each site needs both patterns.
+        policies.WebsiteFilter.Block = [
+          "*://youtube.com/*"
+          "*://*.youtube.com/*"
+          "*://youtu.be/*"
+          "*://instagram.com/*"
+          "*://*.instagram.com/*"
+          "*://facebook.com/*"
+          "*://*.facebook.com/*"
+          "*://fb.com/*"
+          "*://*.fb.com/*"
+          "*://linkedin.com/*"
+          "*://*.linkedin.com/*"
+        ];
         profiles.default = {
           id = 0;
           isDefault = true;
