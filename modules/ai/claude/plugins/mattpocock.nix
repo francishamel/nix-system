@@ -10,8 +10,8 @@
         marketplaces.mattpocock = pkgs.fetchFromGitHub {
           owner = "mattpocock";
           repo = "skills";
-          rev = "v1.2.3";
-          hash = "sha256-I/EXHGW92nXz6JCLp8SKGgzXrbbUTkLAfxv8bc/ThwQ=";
+          rev = "v1.3.2";
+          hash = "sha256-ej0ATi0BWaAx+83dBwgCQxr9J2L2qEwKhUIeIRJ03Go=";
         };
 
         settings.enabledPlugins = {
