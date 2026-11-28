@@ -62,9 +62,15 @@ in
             sshSignProgram = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign";
           };
 
-          programs.zsh.initContent = lib.mkOrder initOrder.fpath ''
-            fpath=(${pkgs._1password-cli}/share/zsh/site-functions $fpath)
-          '';
+          programs.zsh = {
+            initContent = lib.mkOrder initOrder.fpath ''
+              fpath=(${pkgs._1password-cli}/share/zsh/site-functions $fpath)
+            '';
+
+            # 1Password shell plugin: op injects GH_TOKEN from the item picked by
+            # `op plugin init gh`, recorded in ~/.config/op/plugins/used_items/gh.json.
+            shellAliases.gh = "op plugin run -- gh";
+          };
         };
     };
   };
