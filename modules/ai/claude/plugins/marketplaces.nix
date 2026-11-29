@@ -2,7 +2,7 @@
   flake.modules.homeManager.base =
     { config, lib, ... }:
     let
-      cfg = config.my.claude.marketplaces;
+      marketplaces = config.my.claude.marketplaces;
     in
     {
       options.my.claude.marketplaces = lib.mkOption {
@@ -35,12 +35,16 @@
       };
 
       config.programs.claude-code = {
-        marketplaces = lib.mapAttrs (_: m: m.src) cfg;
-        settings.enabledPlugins = lib.listToAttrs (
-          lib.concatLists (
-            lib.mapAttrsToList (name: m: map (plugin: lib.nameValuePair "${plugin}@${name}" true) m.plugins) cfg
-          )
-        );
+        # { <name> = { src; plugins = [ <plugin> ]; }; }
+        #   → { <name> = src; }
+        marketplaces = lib.mapAttrs (_name: marketplace: marketplace.src) marketplaces;
+
+        # { <name> = { src; plugins = [ <plugin> ]; }; }
+        #   → { "<plugin>@<name>" = true; }
+        settings.enabledPlugins = lib.concatMapAttrs (
+          name: marketplace:
+          lib.genAttrs' marketplace.plugins (plugin: lib.nameValuePair "${plugin}@${name}" true)
+        ) marketplaces;
       };
     };
 }
