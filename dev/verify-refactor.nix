@@ -78,42 +78,66 @@
             '
           }
 
-          # Assign before splitting. A failed eval inside < <(...) runs in a
+          # Homebrew apps live outside the store, so the package sets above
+          # never see them. nix-darwin renders every homebrew.* option into one
+          # Brewfile, and diffing its entry lines covers casks, brews, taps and
+          # Mac App Store apps without naming each kind.
+          brewEntries() {
+            nix eval --raw "$1#darwinConfigurations.$host.config.homebrew.brewfile" \
+              | sed -e '/^#/d' -e '/^[[:space:]]*$/d'
+          }
+
+          # Assign before comparing. A failed eval inside <(...) runs in a
           # subshell that set -e never sees, so both sets would come back empty
           # and the comparison below would call a broken eval a match.
-          baseRaw=$(storePaths "$baseRef")
-          treeRaw=$(storePaths ".")
-          mapfile -t basePaths <<<"$baseRaw"
-          mapfile -t treePaths <<<"$treeRaw"
+          basePkgs=$(storePaths "$baseRef" | LC_ALL=C sort -u)
+          treePkgs=$(storePaths "." | LC_ALL=C sort -u)
+          baseBrew=$(brewEntries "$baseRef" | LC_ALL=C sort -u)
+          treeBrew=$(brewEntries "." | LC_ALL=C sort -u)
 
-          declare -A inBase inTree
-          for p in "''${basePaths[@]}"; do inBase["$p"]=1; done
-          for p in "''${treePaths[@]}"; do inTree["$p"]=1; done
+          # Prints the lines only in $1 under the label $2, and reports whether
+          # it printed any.
+          onlyIn() {
+            local lines
+            lines=$(LC_ALL=C comm -23 <(printf '%s\n' "$1") <(printf '%s\n' "$2") | sed '/^$/d')
+            [ -n "$lines" ] || return 1
+            while IFS= read -r line; do
+              # Shorten store paths to their name; Brewfile lines print whole.
+              case "$line" in /nix/store/*) line="''${line##*/}" ;; esac
+              printf '  %s %s\n' "$3" "$line"
+            done <<<"$lines"
+          }
 
           same=1
-          for p in "''${basePaths[@]}"; do
-            if [ -z "''${inTree[$p]:-}" ]; then
-              same=0
-              echo "  removed: ''${p##*/}"
+          onlyIn "$basePkgs" "$treePkgs" "removed:" && same=0
+          onlyIn "$treePkgs" "$basePkgs" "added:  " && same=0
+          onlyIn "$baseBrew" "$treeBrew" "removed:" && same=0
+          onlyIn "$treeBrew" "$baseBrew" "added:  " && same=0
+
+          # A changed option, like trusted: false, shows above as one entry
+          # removed and re-added. Only an entry whose name is gone from the
+          # working tree gets uninstalled, so compare names for the warning.
+          brewNames() { printf '%s\n' "$1" | cut -d, -f1 | LC_ALL=C sort -u; }
+          gone=$(LC_ALL=C comm -23 <(brewNames "$baseBrew") <(brewNames "$treeBrew") | sed '/^$/d')
+          if [ -n "$gone" ]; then
+            cleanup=$(nix eval --raw ".#darwinConfigurations.$host.config.homebrew.onActivation.cleanup")
+            if [ "$cleanup" != none ]; then
+              echo
+              echo "warning: homebrew cleanup is \"$cleanup\", so the next switch uninstalls:" >&2
+              while IFS= read -r name; do printf '  %s\n' "$name" >&2; done <<<"$gone"
             fi
-          done
-          for p in "''${treePaths[@]}"; do
-            if [ -z "''${inBase[$p]:-}" ]; then
-              same=0
-              echo "  added:   ''${p##*/}"
-            fi
-          done
+          fi
 
           if [ "$same" = 1 ]; then
-            # Matching sets rule out an added or removed package. They do not
-            # prove a reordering: any edit to config content — a darwin default,
-            # a program setting, an init block — also moves the drvPath while
-            # leaving the package sets alone. nix-diff below names the cause.
-            echo "no package added or removed — all ''${#basePaths[@]} store paths match"
+            # Matching sets rule out an added or removed package or Homebrew
+            # entry. They do not prove a reordering: any edit to config content
+            # — a darwin default, a program setting, an init block — also moves
+            # the drvPath while leaving the sets alone. nix-diff names the cause.
+            echo "no package or Homebrew entry added or removed"
             echo "the drvPath moved for some other reason; see nix-diff below"
           else
             echo
-            echo "the package sets above differ, so this is not a pure reordering"
+            echo "the sets above differ, so this is not a pure reordering"
           fi
           echo
 
