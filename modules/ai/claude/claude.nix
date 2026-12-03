@@ -35,7 +35,6 @@
               '';
           };
         };
-      darwin.base.homebrew.casks = [ "claude" ];
     };
   };
 }
