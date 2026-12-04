@@ -20,8 +20,9 @@
           ".envrc"
           "flake.lock"
           "justfile"
+          "*.base"
         ];
-        on-unmatched = "error";
+        on-unmatched = "fatal";
       };
     };
   };
