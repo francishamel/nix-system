@@ -4,6 +4,13 @@
     "onepassword-password-manager"
   ];
 
+  # Firefox comes from the cask so it keeps Mozilla's signature. The Nix build is
+  # unsigned, so macOS drops its Screen Recording grant whenever the store path changes.
+  flake.modules.darwin.base.homebrew.casks = [ "firefox" ];
+
+  # Installed by the cask above. Policies go to the org.mozilla.firefox defaults.
+  flake.modules.homeManager.darwin.programs.firefox.package = null;
+
   flake.modules.homeManager.base =
     { lib, pkgs, ... }:
     let
