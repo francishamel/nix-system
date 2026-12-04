@@ -22,7 +22,7 @@ Link concepts as `[[Concept Name]]`, matching the file name in `Concepts/`. A li
 
 The `obsidian-spaced-repetition` plugin schedules review. A concept note joins review by carrying the `#flashcards` tag. Cards are one line, `question::answer`, or multi-line with `?` on its own line between question and answer. After a review the plugin appends a schedule comment to the card:
 
-```
+```text
 What does a monad's bind do?::Sequences a computation whose result feeds the next
 <!--SR:!2026-10-20,3,250-->
 ```

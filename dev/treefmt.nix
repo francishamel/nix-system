@@ -10,6 +10,7 @@
       programs = {
         deadnix.enable = true;
         nixfmt.enable = true;
+        rumdl-format.enable = true;
         ruff-format.enable = true;
         stylua.enable = true;
         taplo.enable = true;
