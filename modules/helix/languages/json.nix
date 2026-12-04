@@ -4,16 +4,16 @@
     { pkgs, ... }:
     {
       programs.helix = {
-        extraPackages = [ pkgs.prettier ];
+        extraPackages = [ pkgs.biome ];
         languages.language = [
           {
             name = "json";
             auto-format = true;
             formatter = {
-              command = lib.getExe pkgs.prettier;
+              command = lib.getExe pkgs.biome;
               args = [
-                "--parser"
-                "json"
+                "format"
+                "--stdin-file-path=buffer.json"
               ];
             };
           }

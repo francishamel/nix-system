@@ -53,7 +53,9 @@ in
       home.file = {
         # Under .claude/ so Obsidian, which hides dot-folders, never lists it.
         "${vault}/.claude/CLAUDE.md".source = ./vault/instructions.md;
-        "${vault}/.claude/settings.json".source = ./vault/settings.json;
+        "${vault}/.claude/settings.json".text = builtins.toJSON {
+          permissions.deny = [ "Edit(/Concepts/**)" ];
+        };
         "${vault}/.claude/skills/learn".source = ./vault/skills/learn;
       };
     };

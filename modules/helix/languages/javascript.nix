@@ -3,35 +3,37 @@
   flake.modules.homeManager.base =
     { pkgs, ... }:
     let
-      prettierFormatter = {
-        command = lib.getExe pkgs.prettier;
+      # Biome picks the parser from the file extension, so each language gets a
+      # stand-in name. Biome reads `biome.json` from the working directory.
+      biomeFormatter = ext: {
+        command = lib.getExe pkgs.biome;
         args = [
-          "--parser"
-          "typescript"
+          "format"
+          "--stdin-file-path=buffer.${ext}"
         ];
       };
     in
     {
       programs.helix = {
         extraPackages = [
-          pkgs.prettier
+          pkgs.biome
           pkgs.typescript-language-server
         ];
         languages.language = [
           {
             name = "javascript";
             auto-format = true;
-            formatter = prettierFormatter;
+            formatter = biomeFormatter "jsx";
           }
           {
             name = "typescript";
             auto-format = true;
-            formatter = prettierFormatter;
+            formatter = biomeFormatter "ts";
           }
           {
             name = "tsx";
             auto-format = true;
-            formatter = prettierFormatter;
+            formatter = biomeFormatter "tsx";
           }
         ];
       };
