@@ -1,9 +1,6 @@
 { inputs, ... }:
 {
-  imports = [
-    inputs.flake-file.flakeModules.dendritic
-    (inputs.import-tree ../dev)
-  ];
+  imports = [ inputs.flake-file.flakeModules.dendritic ];
 
   systems = [
     "aarch64-darwin"

@@ -22,9 +22,8 @@ Run `just` to see available commands.
 
 - `modules/nix/` — nix itself: settings, garbage collection, caches, the unfree allowlist, the index
 - `modules/system/` — the machine: the user, darwin defaults, home-manager, homebrew, state version
+- `modules/dev/` — this repo: formatter, git hooks, `verify-refactor`; writes `perSystem`, touches no machine
 - `modules/` — programs, one file each
-
-**`dev/` is not `modules/`**: files there configure _this repo_ — formatter, git hooks, `verify-refactor`. They write `perSystem` and touch no machine. Own `import-tree` call in `flake.nix`.
 
 **Cross-module sharing** uses two namespaces, and neither needs `specialArgs`. Both declare each option in the module that sets it.
 
