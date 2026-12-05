@@ -1,0 +1,17 @@
+{ config, inputs, ... }:
+{
+  den.hosts.aarch64-darwin.francis-atob-macbook-pro = {
+    instantiate = inputs.nix-darwin.lib.darwinSystem;
+    users.francis.classes = [ "homeManager" ];
+  };
+
+  den.aspects.francis-atob-macbook-pro.darwin = _: {
+    imports = [ config.flake.modules.darwin.base ];
+
+    networking.hostName = "francis-atob-macbook-pro";
+
+    # An MDM tool force-installs 1Password.app on this machine, so nix must
+    # not write over it. That app still supplies op-ssh-sign.
+    programs._1password-gui.enable = false;
+  };
+}

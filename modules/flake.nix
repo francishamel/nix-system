@@ -1,6 +1,9 @@
 { inputs, ... }:
 {
-  imports = [ inputs.flake-file.flakeModules.dendritic ];
+  imports = [
+    inputs.flake-file.flakeModules.dendritic
+    inputs.den.flakeModule
+  ];
 
   systems = [
     "aarch64-darwin"
@@ -10,6 +13,8 @@
 
   flake-file.inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+
+    den.url = "github:denful/den/v0.20.0";
 
     git-hooks = {
       url = "github:cachix/git-hooks.nix/master";

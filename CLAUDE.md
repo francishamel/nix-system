@@ -16,7 +16,7 @@ Run `just` to see available commands.
 
 `import-tree` auto-imports those files recursively. Non-`.nix` files under `modules/` (`.py`, `.ts`, `.toml`, `.json`) are assets a sibling module references, not modules.
 
-`modules/den.nix` builds the system with [den](https://den.denful.dev). It declares the host and user, imports `flake.modules.darwin.base` into the host aspect, and the two `homeManager` targets into the user aspect. den calls `darwinSystem` and wires home-manager. Aspect names must be literals: reading `config.flake` outside a class module recurses, because den's flake outputs depend on `den.aspects`.
+`modules/hosts/` and `modules/users/` build the system with [den](https://den.denful.dev). They declare the host and user, imports `flake.modules.darwin.base` into the host aspect, and the two `homeManager` targets into the user aspect. den calls `darwinSystem` and wires home-manager. Aspect names must be literals: reading `config.flake` outside a class module recurses, because den's flake outputs depend on `den.aspects`.
 
 **`flake.nix` is generated** by [flake-file](https://flake-file.denful.dev). Never edit it. Declare inputs with `flake-file.inputs.<name>` in the module that uses them (shared ones live in `modules/flake.nix`), then run `nix run .#write-flake`. `nix flake check` fails if `flake.nix` is out of sync.
 
@@ -40,6 +40,6 @@ Run `just` to see available commands.
 
 ## Gotchas
 
-- Hostname in `modules/den.nix` must match the system hostname
+- Hostname in `modules/hosts/francis-atob-macbook-pro.nix` must match the system hostname
 - User config (username, git email, GitHub handle) lives in `modules/system/user.nix`
 - Always check existing modules with `rg "programs\." modules/` before adding new ones
