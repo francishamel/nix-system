@@ -38,15 +38,6 @@ in
       githubUsername = "francishamel";
     };
 
-    modules.darwin.base = {
-      users.users.${user.username} = {
-        name = user.username;
-        home = "/Users/${user.username}";
-      };
-
-      system.primaryUser = user.username;
-
-      nix.settings.trusted-users = [ user.username ];
-    };
+    modules.darwin.base.nix.settings.trusted-users = [ user.username ];
   };
 }

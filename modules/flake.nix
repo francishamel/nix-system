@@ -2,7 +2,7 @@
 {
   imports = [
     inputs.flake-file.flakeModules.dendritic
-    inputs.den.flakeModule
+    inputs.den.flakeModules.dendritic
   ];
 
   systems = [

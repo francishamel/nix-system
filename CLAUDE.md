@@ -16,7 +16,7 @@ Run `just` to see available commands.
 
 `import-tree` auto-imports those files recursively. Non-`.nix` files under `modules/` (`.py`, `.ts`, `.toml`, `.json`) are assets a sibling module references, not modules.
 
-`modules/hosts/` and `modules/users/` build the system with [den](https://den.denful.dev). They declare the host and user, imports `flake.modules.darwin.base` into the host aspect, and the two `homeManager` targets into the user aspect. den calls `darwinSystem` and wires home-manager. Aspect names must be literals: reading `config.flake` outside a class module recurses, because den's flake outputs depend on `den.aspects`.
+`modules/hosts/` and `modules/users/` build the system with [den](https://den.denful.dev). They declare the host and user, import `flake.modules.darwin.base` into the host aspect, and the two `homeManager` targets into the user aspect. den calls `darwinSystem` and wires home-manager. Host, user and aspect names must be literals: deriving them from `config.flake` recurses, because den's flake outputs depend on `den.aspects`.
 
 **`flake.nix` is generated** by [flake-file](https://flake-file.denful.dev). Never edit it. Declare inputs with `flake-file.inputs.<name>` in the module that uses them (shared ones live in `modules/flake.nix`), then run `nix run .#write-flake`. `nix flake check` fails if `flake.nix` is out of sync.
 
