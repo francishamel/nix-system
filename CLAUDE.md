@@ -44,6 +44,6 @@ A `flake.modules` target is on as soon as the file exists. A den aspect does not
 ## Gotchas
 
 - Hostname in `modules/hosts/francis-atob-macbook-pro.nix` must match the system hostname
-- User facts live on `users.francis` in `modules/hosts/francis-atob-macbook-pro.nix`. The key is the username; aspects that take `{ user }` read `user.userName`, `user.githubUsername`, `user.fullName` and `user.gitEmail`. den reserves `user.name` for the key
+- User facts live on `users.francis` in `modules/hosts/francis-atob-macbook-pro.nix`. The key is the username; aspects that take `{ user }` read `user.userName`, `user.githubUsername`, `user.fullName` and `user.gitEmail`. den reserves `user.name` for the key. `modules/users/schema.nix` declares each fact and makes the user strict: a new fact needs an option there, or evaluation fails
 - A user aspect that sets darwin config must go through `provides.to-hosts` (see `modules/users/francis.nix`), and the host must include `den.batteries.mutual-provider`. Without the battery, den drops that content after 2027-01-01
 - Always check existing modules with `rg "programs\." modules/` before adding new ones
