@@ -1,7 +1,6 @@
 { config, lib, ... }:
 let
   order = config.my.zsh.initOrder;
-  username = config.flake.meta.user.username;
 in
 {
   options.my.zsh.initOrder = lib.mkOption {
@@ -50,13 +49,14 @@ in
       aliases = 1050;
     };
 
+    den.aspects.zsh.user =
+      { pkgs, ... }:
+      {
+        shell = pkgs.zsh;
+      };
+
     flake.modules = {
-      darwin.base =
-        { pkgs, ... }:
-        {
-          programs.zsh.enable = true;
-          users.users.${username}.shell = pkgs.zsh;
-        };
+      darwin.base.programs.zsh.enable = true;
 
       homeManager = {
         base =

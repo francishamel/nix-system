@@ -16,7 +16,10 @@
   };
 
   den.aspects.francis-atob-macbook-pro = {
-    includes = [ den.batteries.hostname ];
+    includes = [
+      den.batteries.hostname
+      den.batteries.mutual-provider
+    ];
 
     darwin = {
       imports = [ config.flake.modules.darwin.base ];

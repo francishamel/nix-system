@@ -8,6 +8,7 @@
       den.aspects.git
       den.aspects.jujutsu
       den.aspects.onepassword
+      den.aspects.zsh
     ];
 
     homeManager = {
@@ -16,5 +17,11 @@
         config.flake.modules.homeManager.darwin
       ];
     };
+
+    provides.to-hosts =
+      { user, ... }:
+      {
+        darwin.nix.settings.trusted-users = [ user.userName ];
+      };
   };
 }

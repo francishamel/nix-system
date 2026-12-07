@@ -23,7 +23,7 @@ Run `just` to see available commands.
 **Directories under `modules/` are navigation only.** `import-tree` assigns them no meaning — it walks the tree and merges whatever it finds. A subject earns a folder once it has several files. The rule guides new folders; the single-file folders already in the tree are fine and need no flattening.
 
 - `modules/nix/` — nix itself: settings, garbage collection, caches, the unfree allowlist, the index
-- `modules/system/` — the machine: the user, darwin defaults, home-manager, homebrew, state version
+- `modules/system/` — the machine: darwin defaults, home-manager, homebrew, state version
 - `modules/dev/` — this repo: formatter, git hooks, `verify-refactor`; writes `perSystem`, touches no machine
 - `modules/` — programs, one file each
 
@@ -41,5 +41,6 @@ Run `just` to see available commands.
 ## Gotchas
 
 - Hostname in `modules/hosts/francis-atob-macbook-pro.nix` must match the system hostname
-- The username lives in `modules/system/user.nix`. The GitHub handle, full name and git email live on `users.francis` in `modules/hosts/francis-atob-macbook-pro.nix`; aspects read them as `user.githubUsername`, `user.fullName` and `user.gitEmail`. den reserves `user.name` for the account name
+- User facts live on `users.francis` in `modules/hosts/francis-atob-macbook-pro.nix`. The key is the username; aspects that take `{ user }` read `user.userName`, `user.githubUsername`, `user.fullName` and `user.gitEmail`. den reserves `user.name` for the key
+- A user aspect that sets darwin config must go through `provides.to-hosts` (see `modules/users/francis.nix`), and the host must include `den.batteries.mutual-provider`. Without the battery, den drops that content after 2027-01-01
 - Always check existing modules with `rg "programs\." modules/` before adding new ones
