@@ -39,7 +39,7 @@
             *)
               echo "this machine is '$host', and the flake defines no host by that name" >&2
               echo "  hosts in the flake: $hosts" >&2
-              echo "  fix: rename the host in hosts/flake-module.nix, or set this machine's hostname to one of them" >&2
+              echo "  fix: rename the host in modules/hosts/, or set this machine's hostname to one of them" >&2
               exit 1
               ;;
           esac

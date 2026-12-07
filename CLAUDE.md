@@ -13,6 +13,9 @@ Run `just` to see available commands.
 - `flake.modules.darwin.base` — nix-darwin system config
 - `flake.modules.homeManager.base` — home-manager, all platforms
 - `flake.modules.homeManager.darwin` — macOS-specific
+- `den.aspects.<feature>` — config that reads the user, as `{ user }: { homeManager = ...; }`. See `modules/gh.nix`
+
+A `flake.modules` target is on as soon as the file exists. A den aspect does nothing until it is listed in `includes` in `modules/users/francis.nix`, and den gives no warning when it is missing. Run `just vr` after adding one.
 
 `import-tree` auto-imports those files recursively. Non-`.nix` files under `modules/` (`.py`, `.ts`, `.toml`, `.json`) are assets a sibling module references, not modules.
 
