@@ -10,6 +10,7 @@
     users.francis = {
       classes = [ "homeManager" ];
       githubUsername = "francishamel";
+      fullName = "Francis Hamel";
     };
   };
 

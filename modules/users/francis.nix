@@ -5,6 +5,8 @@
       den.batteries.define-user
       den.batteries.primary-user
       den.aspects.gh
+      den.aspects.git
+      den.aspects.jujutsu
     ];
 
     homeManager = {
