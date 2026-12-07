@@ -1,4 +1,3 @@
-{ config, ... }:
 {
   den.aspects.jujutsu =
     { user }:
@@ -11,7 +10,7 @@
               ui.default-command = "log";
               user = {
                 name = user.fullName;
-                email = config.flake.meta.user.gitEmail;
+                email = user.gitEmail;
               };
             };
           };

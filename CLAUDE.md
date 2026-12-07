@@ -29,7 +29,7 @@ Run `just` to see available commands.
 
 **Cross-module sharing** uses two namespaces, and neither needs `specialArgs`. Both declare each option in the module that sets it.
 
-- `flake.meta.*` — facts worth querying from outside, like the user and the nixpkgs config. It is a flake output, so `nix eval .#meta` reports the whole contract. See `modules/system/user.nix` (defines) and `modules/git.nix` (reads).
+- `flake.meta.*` — facts worth querying from outside, like the nixpkgs config. It is a flake output, so `nix eval .#meta` reports the whole contract. See `modules/nix/unfree-packages.nix`.
 - `my.*` — internal plumbing, never a flake output. Use it when the value only matters inside this flake. It lives at two unrelated levels: `my.zsh.initOrder` is a top-level flake-parts option that other modules read; `my.onepassword` is a home-manager option that only `modules/onepassword.nix` uses, to keep a darwin-only path out of the shared config.
 
 **Unfree packages**: add to `nixpkgs.allowedUnfreePackages` in the relevant module; `modules/nix/unfree-packages.nix` aggregates them.
@@ -41,5 +41,5 @@ Run `just` to see available commands.
 ## Gotchas
 
 - Hostname in `modules/hosts/francis-atob-macbook-pro.nix` must match the system hostname
-- User config (username, git email) lives in `modules/system/user.nix`. The GitHub handle and full name live on `users.francis` in `modules/hosts/francis-atob-macbook-pro.nix`; aspects read them as `user.githubUsername` and `user.fullName`. den reserves `user.name` for the account name
+- The username lives in `modules/system/user.nix`. The GitHub handle, full name and git email live on `users.francis` in `modules/hosts/francis-atob-macbook-pro.nix`; aspects read them as `user.githubUsername`, `user.fullName` and `user.gitEmail`. den reserves `user.name` for the account name
 - Always check existing modules with `rg "programs\." modules/` before adding new ones

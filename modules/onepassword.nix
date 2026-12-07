@@ -1,6 +1,5 @@
 { config, ... }:
 let
-  gitEmail = config.flake.meta.user.gitEmail;
   initOrder = config.my.zsh.initOrder;
   signingKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEuLaEvAkPRVZ5v7uVOxM+Te9n/iJom7RSZogNHK+Jd3";
 in
@@ -9,6 +8,18 @@ in
     "1password"
     "1password-cli"
   ];
+  den.aspects.onepassword =
+    { user }:
+    {
+      homeManager =
+        { pkgs, ... }:
+        {
+          programs.git.settings.gpg.ssh.allowedSignersFile = toString (
+            pkgs.writeText "git-allowed-signers" "${user.gitEmail} ${signingKey}\n"
+          );
+        };
+    };
+
   flake.modules = {
     darwin.base.programs._1password.enable = true;
     homeManager = {
@@ -16,7 +27,6 @@ in
         {
           config,
           lib,
-          pkgs,
           ...
         }:
         {
@@ -41,7 +51,6 @@ in
               gpg = {
                 format = "ssh";
                 ssh = {
-                  allowedSignersFile = toString (pkgs.writeText "git-allowed-signers" "${gitEmail} ${signingKey}\n");
                   program = config.my.onepassword.sshSignProgram;
                 };
               };

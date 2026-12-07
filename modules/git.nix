@@ -1,7 +1,3 @@
-{ config, ... }:
-let
-  gitEmail = config.flake.meta.user.gitEmail;
-in
 {
   den.aspects.git =
     { user }:
@@ -44,7 +40,7 @@ in
             rerere.enabled = true;
             status.submoduleSummary = true;
             user = {
-              email = gitEmail;
+              email = user.gitEmail;
               name = user.fullName;
             };
           };

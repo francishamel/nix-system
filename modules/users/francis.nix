@@ -7,6 +7,7 @@
       den.aspects.gh
       den.aspects.git
       den.aspects.jujutsu
+      den.aspects.onepassword
     ];
 
     homeManager = {

@@ -12,17 +12,12 @@ in
           description = "POSIX account name. Also the home-manager user and the macOS primary user.";
         };
 
-        gitEmail = lib.mkOption {
-          type = lib.types.str;
-          description = "Author email for git and jujutsu commits, and the identity in the SSH allowed-signers file.";
-        };
       };
     };
   };
 
   config.flake = {
     meta.user = {
-      gitEmail = "36383308+francishamel@users.noreply.github.com";
       username = "francis";
     };
 

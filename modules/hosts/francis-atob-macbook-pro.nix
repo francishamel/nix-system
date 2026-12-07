@@ -11,6 +11,7 @@
       classes = [ "homeManager" ];
       githubUsername = "francishamel";
       fullName = "Francis Hamel";
+      gitEmail = "36383308+francishamel@users.noreply.github.com";
     };
   };
 
