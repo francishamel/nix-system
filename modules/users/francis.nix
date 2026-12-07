@@ -8,7 +8,7 @@
       den.aspects.git
       den.aspects.jujutsu
       den.aspects.onepassword
-      den.aspects.zsh
+      (den.batteries.user-shell "zsh")
     ];
 
     homeManager = {

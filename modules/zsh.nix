@@ -49,15 +49,7 @@ in
       aliases = 1050;
     };
 
-    den.aspects.zsh.user =
-      { pkgs, ... }:
-      {
-        shell = pkgs.zsh;
-      };
-
     flake.modules = {
-      darwin.base.programs.zsh.enable = true;
-
       homeManager = {
         base =
           { config, ... }:
