@@ -41,5 +41,5 @@ Run `just` to see available commands.
 ## Gotchas
 
 - Hostname in `modules/hosts/francis-atob-macbook-pro.nix` must match the system hostname
-- User config (username, git email, GitHub handle) lives in `modules/system/user.nix`
+- User config (username, git email) lives in `modules/system/user.nix`. The GitHub handle lives on `users.francis` in `modules/hosts/francis-atob-macbook-pro.nix`; aspects read it as `user.githubUsername`
 - Always check existing modules with `rg "programs\." modules/` before adding new ones

@@ -7,7 +7,10 @@
 {
   den.hosts.aarch64-darwin.francis-atob-macbook-pro = {
     instantiate = inputs.nix-darwin.lib.darwinSystem;
-    users.francis.classes = [ "homeManager" ];
+    users.francis = {
+      classes = [ "homeManager" ];
+      githubUsername = "francishamel";
+    };
   };
 
   den.aspects.francis-atob-macbook-pro = {

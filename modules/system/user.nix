@@ -21,11 +21,6 @@ in
           type = lib.types.str;
           description = "Author email for git and jujutsu commits, and the identity in the SSH allowed-signers file.";
         };
-
-        githubUsername = lib.mkOption {
-          type = lib.types.str;
-          description = "GitHub handle, used by the gh CLI.";
-        };
       };
     };
   };
@@ -35,7 +30,6 @@ in
       gitEmail = "36383308+francishamel@users.noreply.github.com";
       name = "Francis Hamel";
       username = "francis";
-      githubUsername = "francishamel";
     };
 
     modules.darwin.base.nix.settings.trusted-users = [ user.username ];
