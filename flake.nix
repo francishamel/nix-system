@@ -12,6 +12,10 @@
       url = "github:anthropics/claude-plugins-official/main";
       flake = false;
     };
+    darwin = {
+      url = "github:lnl7/nix-darwin/master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     den.url = "github:denful/den/v0.20.0";
     flake-file.url = "github:denful/flake-file/v0.8.0";
     flake-parts = {
@@ -47,10 +51,6 @@
     navi-cheats = {
       url = "github:denisidoro/cheats/master";
       flake = false;
-    };
-    nix-darwin = {
-      url = "github:lnl7/nix-darwin/master";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-index-database = {
       url = "github:nix-community/nix-index-database/main";
