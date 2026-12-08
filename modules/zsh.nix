@@ -81,7 +81,6 @@ in
           programs.zsh.initContent = lib.mkOrder order.aliases ''
             # Global aliases
             alias -g C='| pbcopy'
-            alias -g OR='op run -- '
           '';
         };
       };
