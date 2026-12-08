@@ -48,10 +48,6 @@
       url = "github:mattpocock/skills/v1.3.2";
       flake = false;
     };
-    navi-cheats = {
-      url = "github:denisidoro/cheats/master";
-      flake = false;
-    };
     nix-index-database = {
       url = "github:nix-community/nix-index-database/main";
       inputs.nixpkgs.follows = "nixpkgs";
