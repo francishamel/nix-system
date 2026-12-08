@@ -6,7 +6,6 @@
 {
   den.hosts.aarch64-darwin.francis-atob-macbook-pro = {
     users.francis = {
-      classes = [ "homeManager" ];
       githubUsername = "francishamel";
       fullName = "Francis Hamel";
       gitEmail = "36383308+francishamel@users.noreply.github.com";

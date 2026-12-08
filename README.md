@@ -27,7 +27,6 @@ The system is built with [den](https://den.denful.dev). Add a file under `module
 {
   den.hosts.aarch64-darwin.new-hostname = {
     users.francis = {
-      classes = [ "homeManager" ];
       githubUsername = "...";
       fullName = "...";
       gitEmail = "...";

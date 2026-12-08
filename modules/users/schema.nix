@@ -3,6 +3,8 @@
   den.schema.user = {
     isStrict = true;
 
+    config.classes = lib.mkDefault [ "homeManager" ];
+
     options = {
       fullName = lib.mkOption {
         type = lib.types.str;
