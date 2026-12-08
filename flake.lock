@@ -29,6 +29,40 @@
         "type": "github"
       }
     },
+    "claude-plugins-community": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1787591234,
+        "narHash": "sha256-8c7Nxh5gkLyd4WlXRcCzxl+3YL2x342mskcAwvl6e7E=",
+        "owner": "anthropics",
+        "repo": "claude-plugins-community",
+        "rev": "a727be1c7bd6064419b6f60d71993a19198adc17",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anthropics",
+        "ref": "main",
+        "repo": "claude-plugins-community",
+        "type": "github"
+      }
+    },
+    "claude-plugins-official": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1783522999,
+        "narHash": "sha256-ideJZdm5itdFsi4fW+RQT1DKX/6PGYPL5Eatsdikprk=",
+        "owner": "anthropics",
+        "repo": "claude-plugins-official",
+        "rev": "5088261e0e51d8d20c7312641a4a772ead0628a8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anthropics",
+        "ref": "main",
+        "repo": "claude-plugins-official",
+        "type": "github"
+      }
+    },
     "den": {
       "locked": {
         "lastModified": 1794889876,
@@ -72,6 +106,7 @@
       },
       "original": {
         "owner": "denful",
+        "ref": "v0.8.0",
         "repo": "flake-file",
         "type": "github"
       }
@@ -199,6 +234,23 @@
         "type": "github"
       }
     },
+    "humanlayer-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1786633530,
+        "narHash": "sha256-lJvu9CGAN/+dzmzck0CodRXn/p7GUkCbfyZxys4nIoU=",
+        "owner": "humanlayer",
+        "repo": "skills",
+        "rev": "3c2629142c5d437428269b1b722b08c0b87f574d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "humanlayer",
+        "ref": "main",
+        "repo": "skills",
+        "type": "github"
+      }
+    },
     "import-tree": {
       "locked": {
         "lastModified": 1788467110,
@@ -210,7 +262,42 @@
       },
       "original": {
         "owner": "denful",
+        "ref": "v0.3.0",
         "repo": "import-tree",
+        "type": "github"
+      }
+    },
+    "learning-goal": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1775847283,
+        "narHash": "sha256-ap23hX8tEi8kgLpG5QuBX2UWq0RdIXz+pQbOJ4zvS3E=",
+        "owner": "DrCatHicks",
+        "repo": "learning-goal",
+        "rev": "d459a8b34f47101ab8e4c61ea1360e7a102c1da3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "DrCatHicks",
+        "ref": "main",
+        "repo": "learning-goal",
+        "type": "github"
+      }
+    },
+    "learning-opportunities": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1773158564,
+        "narHash": "sha256-xMpy9XxMaNCIAOr2dffrc5dyRt56jlam+XQjrNapsEw=",
+        "owner": "DrCatHicks",
+        "repo": "learning-opportunities",
+        "rev": "e5f985d376461993253d285096ed0f4b4a095858",
+        "type": "github"
+      },
+      "original": {
+        "owner": "DrCatHicks",
+        "ref": "main",
+        "repo": "learning-opportunities",
         "type": "github"
       }
     },
@@ -233,6 +320,40 @@
         "owner": "numtide",
         "ref": "main",
         "repo": "llm-agents.nix",
+        "type": "github"
+      }
+    },
+    "mattpocock-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793269649,
+        "narHash": "sha256-ej0ATi0BWaAx+83dBwgCQxr9J2L2qEwKhUIeIRJ03Go=",
+        "owner": "mattpocock",
+        "repo": "skills",
+        "rev": "d1478fcb140db0b93c0c8df17bcfd311844749d0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mattpocock",
+        "ref": "v1.3.2",
+        "repo": "skills",
+        "type": "github"
+      }
+    },
+    "navi-cheats": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1682557612,
+        "narHash": "sha256-wPsAazAGKPhu0MZfZbZ0POUBEMg95frClAQERTDFXUg=",
+        "owner": "denisidoro",
+        "repo": "cheats",
+        "rev": "1339965e9615ce00174cc308a41279d9c59aa75f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "denisidoro",
+        "ref": "master",
+        "repo": "cheats",
         "type": "github"
       }
     },
@@ -367,23 +488,66 @@
         "type": "github"
       }
     },
+    "obsidian-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1789483437,
+        "narHash": "sha256-kyH07EVmwIEC/q6i91Kz8mPE78j9ITga2NZUpU1+nHU=",
+        "owner": "kepano",
+        "repo": "obsidian-skills",
+        "rev": "3ccff5338ea700537839b21900aa5358a0402c98",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kepano",
+        "ref": "main",
+        "repo": "obsidian-skills",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
+        "claude-plugins-community": "claude-plugins-community",
+        "claude-plugins-official": "claude-plugins-official",
         "den": "den",
         "flake-file": "flake-file",
         "flake-parts": "flake-parts",
         "git-hooks": "git-hooks",
         "home-manager": "home-manager",
+        "humanlayer-skills": "humanlayer-skills",
         "import-tree": "import-tree",
+        "learning-goal": "learning-goal",
+        "learning-opportunities": "learning-opportunities",
         "llm-agents": "llm-agents",
+        "mattpocock-skills": "mattpocock-skills",
+        "navi-cheats": "navi-cheats",
         "nix-darwin": "nix-darwin",
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs_2",
         "nur": "nur",
         "obsidian-extensions": "obsidian-extensions",
+        "obsidian-skills": "obsidian-skills",
+        "sublime-text-gleam": "sublime-text-gleam",
         "treefmt-nix": "treefmt-nix_2",
         "try": "try",
         "wrappers": "wrappers"
+      }
+    },
+    "sublime-text-gleam": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1750775515,
+        "narHash": "sha256-fzTwVG0lxSBh7F3A7nHET9Makh+UrIaIXjF/sc9Z5A0=",
+        "owner": "digitalcora",
+        "repo": "sublime-text-gleam",
+        "rev": "d2662e0fa8120ee21d0793194634fb9d31be9c6d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "digitalcora",
+        "ref": "main",
+        "repo": "sublime-text-gleam",
+        "type": "github"
       }
     },
     "systems": {

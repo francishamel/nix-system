@@ -22,7 +22,7 @@
             options = {
               src = lib.mkOption {
                 type = lib.types.package;
-                description = "The marketplace source, usually from `fetchFromGitHub`.";
+                description = "The marketplace source, usually a flake input with `flake = false`.";
               };
               plugins = lib.mkOption {
                 type = lib.types.listOf lib.types.str;

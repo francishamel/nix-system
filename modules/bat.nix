@@ -1,19 +1,18 @@
+{ inputs, ... }:
 {
-  flake.modules.homeManager.base =
-    { pkgs, ... }:
-    {
-      programs.bat = {
-        enable = true;
-        config.theme = "Nord";
-        syntaxes.gleam = {
-          src = pkgs.fetchFromGitHub {
-            owner = "digitalcora";
-            repo = "sublime-text-gleam";
-            rev = "d2662e0fa8120ee21d0793194634fb9d31be9c6d";
-            hash = "sha256-fzTwVG0lxSBh7F3A7nHET9Makh+UrIaIXjF/sc9Z5A0=";
-          };
-          file = "package/Gleam.sublime-syntax";
-        };
+  flake-file.inputs.sublime-text-gleam = {
+    url = "github:digitalcora/sublime-text-gleam/main";
+    flake = false;
+  };
+
+  flake.modules.homeManager.base = {
+    programs.bat = {
+      enable = true;
+      config.theme = "Nord";
+      syntaxes.gleam = {
+        src = inputs.sublime-text-gleam;
+        file = "package/Gleam.sublime-syntax";
       };
     };
+  };
 }
