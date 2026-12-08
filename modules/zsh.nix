@@ -57,6 +57,7 @@ in
             programs.zsh = {
               enable = true;
               dotDir = "${config.xdg.configHome}/zsh";
+              history.extended = true;
               historySubstringSearch.enable = true;
               syntaxHighlighting.enable = true;
               initContent = lib.mkOrder order.interactive ''
@@ -77,11 +78,6 @@ in
         darwin = {
           # Disable last login message
           home.file.".hushlogin".text = "";
-
-          programs.zsh.initContent = lib.mkOrder order.aliases ''
-            # Global aliases
-            alias -g C='| pbcopy'
-          '';
         };
       };
     };
