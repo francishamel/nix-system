@@ -18,8 +18,6 @@
 
     flake-file.url = "github:denful/flake-file/v0.8.0";
 
-    import-tree.url = "github:denful/import-tree/v0.3.0";
-
     git-hooks = {
       url = "github:cachix/git-hooks.nix/master";
       inputs.nixpkgs.follows = "nixpkgs";

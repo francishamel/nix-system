@@ -283,7 +283,6 @@
       },
       "original": {
         "owner": "denful",
-        "ref": "v0.3.0",
         "repo": "import-tree",
         "type": "github"
       }

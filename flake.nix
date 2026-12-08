@@ -34,7 +34,7 @@
       url = "github:humanlayer/skills/main";
       flake = false;
     };
-    import-tree.url = "github:denful/import-tree/v0.3.0";
+    import-tree.url = "github:denful/import-tree";
     learning-goal = {
       url = "github:DrCatHicks/learning-goal/main";
       flake = false;
