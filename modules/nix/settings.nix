@@ -23,8 +23,8 @@ in
       ];
     };
     flake.modules = {
-      darwin.base.nix.settings = (config.nix).settings;
-      homeManager.base.nix.settings = (config.nix).settings;
+      darwin.base.nix.settings = config.nix.settings;
+      homeManager.base.nix.settings = config.nix.settings;
     };
   };
 }

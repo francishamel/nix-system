@@ -5,7 +5,6 @@
       home.packages = [
         (pkgs.writeShellApplication {
           name = "nix-clean";
-          runtimeInputs = [ pkgs.nix ];
           text = ''
             keep=3
 
@@ -16,7 +15,7 @@
             nix-env --delete-generations "+$keep" --profile "$HOME/.local/state/nix/profiles/home-manager"
 
             echo "Running garbage collection..."
-            sudo -H nix-collect-garbage -d
+            sudo -H nix-collect-garbage
 
             echo "Done! Check space with: df -h"
           '';
