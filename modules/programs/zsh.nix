@@ -15,11 +15,6 @@ in
     '';
     type = lib.types.submodule {
       options = {
-        path = lib.mkOption {
-          type = lib.types.int;
-          description = "Sets PATH. Runs before anything that reads it.";
-        };
-
         fpath = lib.mkOption {
           type = lib.types.int;
           description = "Adds to fpath. compinit must see the entry.";
@@ -43,7 +38,6 @@ in
 
   config = {
     my.zsh.initOrder = {
-      path = 500;
       fpath = 550;
       interactive = 1000;
       aliases = 1050;

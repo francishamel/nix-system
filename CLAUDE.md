@@ -39,7 +39,7 @@ A `flake.modules` target is on as soon as the file exists. A den aspect does not
 
 **Global nix settings**: add to `nix.settings` in any module; `modules/nix/settings.nix` propagates them.
 
-**zsh startup**: never write a bare `programs.zsh.initContent`. Pick a slot from `my.zsh.initOrder` and wrap the block in `lib.mkOrder`. The four slots and the reason for each number live in `modules/zsh.nix`.
+**zsh startup**: never write a bare `programs.zsh.initContent`. Pick a slot from `my.zsh.initOrder` and wrap the block in `lib.mkOrder`. The slots and the reason for each number live in `modules/programs/zsh.nix`.
 
 ## Gotchas
 
