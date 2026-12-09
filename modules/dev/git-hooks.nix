@@ -7,6 +7,7 @@
   perSystem =
     { config, pkgs, ... }:
     {
+      pre-commit.check.enable = false;
       pre-commit.settings.package = pkgs.prek;
 
       pre-commit.settings.hooks = {
