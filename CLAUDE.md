@@ -26,7 +26,7 @@ A `flake.modules` target is on as soon as the file exists. A den aspect does not
 **Directories under `modules/` are navigation only.** `import-tree` assigns them no meaning — it walks the tree and merges whatever it finds. A subject earns a folder once it has several files. The rule guides new folders; the single-file folders already in the tree are fine and need no flattening.
 
 - `modules/nix/` — nix itself: settings, garbage collection, caches, the unfree allowlist, the index
-- `modules/system/` — the machine: darwin defaults, home-manager, homebrew, state version
+- `modules/system/` — the machine: macOS defaults, DNS, fingerprint sudo, home-manager, homebrew, state version
 - `modules/dev/` — this repo: formatter, git hooks, `verify-refactor`; writes `perSystem`, touches no machine
 - `modules/` — programs, one file each
 
