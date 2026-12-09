@@ -22,9 +22,6 @@ in
         "pipe-operators"
       ];
     };
-    flake.modules = {
-      darwin.base.nix.settings = config.nix.settings;
-      homeManager.base.nix.settings = config.nix.settings;
-    };
+    den.default.darwin.nix.settings = config.nix.settings;
   };
 }

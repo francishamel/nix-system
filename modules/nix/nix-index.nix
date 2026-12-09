@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake.modules.homeManager.base = {
+  den.default.homeManager = {
     imports = [ inputs.nix-index-database.homeModules.nix-index ];
 
     programs.nix-index-database.comma.enable = true;
