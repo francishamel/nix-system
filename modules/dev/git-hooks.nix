@@ -23,6 +23,6 @@
         };
       };
 
-      my.devShell.inputsFrom = [ config.pre-commit.devShell ];
+      devShells.default = config.pre-commit.devShell;
     };
 }
